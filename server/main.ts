@@ -58,14 +58,14 @@ router.post("/insights", async (ctx) => {
     createdAt: new Date().toISOString(),
   };
   const insight = insertInsight({ db, insert });
-  ctx.response.body = insight;
+  ctx.response.body = toApiInsight(insight);
   ctx.response.status = 201;
 });
 
 router.delete("/insights/:id", (ctx) => {
   const params = ctx.params as Record<string, any>;
   deleteInsight({ db, id: params.id });
-  ctx.response.status = 204;
+  ctx.response.status = 200;
 });
 
 const app = new oak.Application();

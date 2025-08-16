@@ -3,9 +3,10 @@ import { BRANDS } from "../../lib/consts.ts";
 import { Button } from "../button/button.tsx";
 import { Modal, type ModalProps } from "../modal/modal.tsx";
 import styles from "./add-insight.module.css";
+import type { Insight } from "../../schemas/insight.ts";
 
 type AddInsightProps = ModalProps & {
-  onAddSuccess: () => Promise<void>;
+  onAddSuccess: (insight: Insight) => void;
 };
 
 const formInitialValue = {
@@ -28,7 +29,8 @@ export const AddInsight = (props: AddInsightProps) => {
 
       if (response.ok) {
         setFormValues(formInitialValue);
-        props.onAddSuccess();
+        const data = await response.json()
+        props.onAddSuccess(data);
       } else {
         console.error("Failed to add insight");
       }

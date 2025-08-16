@@ -15,15 +15,16 @@ describe("AddInsight", () => {
   it("should call onAddSuccess and onClose if it adds an insight successfully", async () => {
     const onAddSuccess = vi.fn();
     const onClose = vi.fn();
-
-    globalThis.fetch.mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve({
+    const addedInsight = {
         id: 2,
         brandId: 1,
         text: "A new insight",
         date: new Date()
-      })
+      }
+
+    globalThis.fetch.mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve(addedInsight)
     });
 
     const { queryByText, getByRole } = render(<AddInsight open onClose={onClose} onAddSuccess={onAddSuccess} />);
@@ -38,6 +39,7 @@ describe("AddInsight", () => {
 
     await vi.waitFor(() => {
       expect(onAddSuccess).toHaveBeenCalledTimes(1);
+      expect(onAddSuccess).toHaveBeenCalledWith(addedInsight);
       expect(onClose).toHaveBeenCalledTimes(1);
       expect(queryByText("A new insight")).toBeNull();
       expect(getByRole("option", { name: "Brand 1" }).selected).toBeTruthy();

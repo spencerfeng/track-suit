@@ -6,7 +6,7 @@ import type { Insight } from "../../schemas/insight.ts";
 type InsightsProps = {
   insights: Insight[];
   className?: string;
-  onDeleteSuccess: () => Promise<void>;
+  onDeleteSuccess: (id: number) => void;
 };
 
 export const Insights = (
@@ -21,7 +21,7 @@ export const Insights = (
       if (!response.ok) {
         console.log("Something is wrong and this insight cannot be deleted.");
       } else {
-        onDeleteSuccess();
+        onDeleteSuccess(id);
       }
     } catch (error) {
       console.error("This insight cannot be deleted with error: ", error);
