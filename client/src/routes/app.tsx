@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Header } from "../components/header/header.tsx";
 import { Insights } from "../components/insights/insights.tsx";
 import styles from "./app.module.css";
@@ -23,14 +23,14 @@ export const App = () => {
     });
   }, []);
 
-  const handleAddSuccess = (insight: Insight) => {
+  const handleAddSuccess = useCallback((insight: Insight) => {
     setInsights(prev => {
       return [
         ...prev,
         insight
       ];
     });
-  };
+  }, []);
 
   const handleDeleteSuccess = (id: number) => {
     setInsights(prev => {
