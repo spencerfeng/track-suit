@@ -43,6 +43,7 @@ describe("insights", () => {
       expect(globalThis.fetch).toHaveBeenCalledTimes(1)
       expect(globalThis.fetch).toHaveBeenCalledWith("/api/insights/1", { method: "DELETE" })
       expect(onDeleteSuccess).toHaveBeenCalledTimes(1)
+      expect(onDeleteSuccess).toHaveBeenCalledWith(1)
     })
   });
 

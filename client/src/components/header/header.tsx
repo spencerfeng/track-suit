@@ -2,11 +2,12 @@ import { memo, useState } from "react";
 import { Button } from "../button/button.tsx";
 import styles from "./header.module.css";
 import { AddInsight } from "../add-insight/add-insight.tsx";
+import type { Insight } from "../../schemas/insight.ts";
 
 export const HEADER_TEXT = "Suit Tracker Insights";
 
 type HeaderProps = {
-  onAddSuccess: () => Promise<void>;
+  onAddSuccess: (insight: Insight) => void;
 };
 
 export const Header = memo(({ onAddSuccess }: HeaderProps) => {
