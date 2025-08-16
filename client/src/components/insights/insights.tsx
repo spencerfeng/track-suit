@@ -44,6 +44,7 @@ export const Insights = (
                     <span>{date.toString()}</span>
                     <Trash2Icon
                       className={styles["insight-delete"]}
+                      data-testid={`trash-button-${id}`}
                       onClick={() =>
                         deleteInsight(id)}
                     />
