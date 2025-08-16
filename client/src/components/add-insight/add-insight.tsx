@@ -79,7 +79,7 @@ export const AddInsight = (props: AddInsightProps) => {
             value={formValues.text}
           />
         </label>
-        <Button className={styles.submit} type="submit" label="Add insight" />
+        <Button data-testid="add-insight-button" className={styles.submit} type="submit" label="Add insight" />
       </form>
     </Modal>
   );

@@ -19,6 +19,7 @@ export const Header = memo(({ onAddSuccess }: HeaderProps) => {
         <div className={styles.inner}>
           <span className={styles.logo}>{HEADER_TEXT}</span>
           <Button
+            data-testid="open-add-insight-modal-button"
             label="Add insight"
             theme="secondary"
             onClick={() => setAddInsightOpen(true)}
