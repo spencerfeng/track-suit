@@ -6,10 +6,29 @@ import type { Insight } from "../../schemas/insight.ts";
 type InsightsProps = {
   insights: Insight[];
   className?: string;
+  onDeleteSuccess: () => Promise<void>;
 };
 
-export const Insights = ({ insights, className }: InsightsProps) => {
-  const deleteInsight = () => undefined;
+export const Insights = (
+  { insights, className, onDeleteSuccess }: InsightsProps,
+) => {
+  const deleteInsight = async (id: number) => {
+    try {
+      const response = await fetch(`/api/insights/${id}`, {
+        method: "DELETE",
+      });
+
+      if (!response.ok) {
+        console.log("Something is wrong and this insight cannot be deleted.");
+      } else {
+        onDeleteSuccess();
+      }
+    } catch (error) {
+      console.error("This insight cannot be deleted with error: ", error);
+    }
+  };
+
+  console.log("insigts in Insights: ", insights);
 
   return (
     <div className={cx(className)}>
@@ -25,7 +44,8 @@ export const Insights = ({ insights, className }: InsightsProps) => {
                     <span>{date.toString()}</span>
                     <Trash2Icon
                       className={styles["insight-delete"]}
-                      onClick={deleteInsight}
+                      onClick={() =>
+                        deleteInsight(id)}
                     />
                   </div>
                 </div>
